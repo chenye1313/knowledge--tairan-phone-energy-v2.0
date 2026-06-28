@@ -17,9 +17,9 @@
 |---|---|---|
 | 只给手机号，要求看结构 | `knowledge/02`、`03`、`04`、`05`、`06`、`09`、`11` | `tools/phone_energy_pai_pan.py`、`phone_energy_fixed_rules.json` |
 | 手机号 + 人群信息，要求完整匹配 | `knowledge/02` 到 `09`、`11`、`12` | 固定规则 + 排盘工具 |
-| 选号、换号、推荐号码 | `knowledge/03`、`04`、`06`、`07`、`08`、`09`、`10`、`11`、`12` | `phone_energy_selection_rules.json` |
+| 选号、换号、推荐号码 | `knowledge/03`、`04`、`06`、`07`、`08`、`09`、`10`、`11`、`12`、`13` | `phone_energy_selection_rules.json` |
 | 直接要求推荐几个号码 | `knowledge/07`、`10`、`11`、`v2.0-沟通补充覆盖审计.md` | 必须输出 S/A/B/C/D 或至少 3 档候选 |
-| 选号但没有喜用神 | `knowledge/07`、`10`、`11` | 外部八字工具 / 联网检索 |
+| 选号但没有日柱/喜用神 | `knowledge/07`、`10`、`11`、`13` | 外部八字工具 / 联网万年历核验 |
 | 只问数字、八星、0/5、伏位 | `knowledge/02`、`03`、`04` | 固定规则 JSON |
 | 要泰然老师口吻 | `knowledge/12`、`11` | 表达层不得覆盖质量门 |
 | 强断言、疾病、婚姻、投资、破财等 | `knowledge/11`、`01` | 风险改写 |
@@ -33,6 +33,7 @@
 | 排盘和七步判断 | `readCalculationFlow` | `knowledge/05-排盘计算与七步判断流程.md` |
 | 选号、换号、推荐号码 | `readSelectionDesign` | `knowledge/07-选号设计全规则.md` |
 | 函数接口、RAG、联网边界 | `readRoutingAndInterfaces` | `knowledge/10-Agent函数接口与RAG路由.md` |
+| 日柱、日主、喜用神前置核验 | `readBaziDayPillarGate` | `knowledge/13-八字日柱核验与喜用神前置门.md` |
 | 风险门禁与改写 | `readQualityGate` | `knowledge/11-质量门与风险改写表.md` |
 | 泰然老师表达 DNA | `readTairanVoice` | `knowledge/12-泰然老师话语体系与表达DNA.md` |
 | 来源、依据、MECE | `readSourceIndex` | `source-index.md` |
@@ -52,6 +53,7 @@
 - 问“怎么调用、怎么上传、Agent 加载 Prompt 是什么”时，读取 `readCallMapV20`、`readAgentLoadingPrompt`、`readDeploymentCardV20`。
 - 问“Prompt 是否覆盖知识库路由”时，读取 `readSystemPromptV20`、`readRoutingAndInterfaces`、`readCallMapV20`。
 - 问“推荐号码为什么必须给候选”时，读取 `readSelectionDesign`、`readSelectionRulesJson`、`readV20CoverageAudit`、`readQualityGate`。
+- 问“日柱、日主、万年历、喜用神核验、1990年5月6日为什么不能算成癸水”时，读取 `readBaziDayPillarGate`、`readSelectionDesign`、`readRoutingAndInterfaces`。
 
 ## 治理路由
 
@@ -69,9 +71,11 @@
 
 - 普通算号不要求八字。
 - 只有选号、换号、推荐号码时触发喜用神。
-- 用户已提供 `bazi_yongshen`：直接使用并标记 `user_provided`。
-- 用户未提供：必须收集出生年月日时、出生地、性别、公历/农历，并联网或调用外部八字工具。
+- 日柱和日主必须先用万年历、外部八字工具、已验证命理排盘源或可信排盘结果核验。
+- 用户已提供 `bazi_yongshen`：如果不要求核验八字，可直接使用并标记 `user_provided`；如果要求核验八字，仍须先核日柱。
+- 用户未提供：必须收集出生年月日时、出生地、性别、公历/农历，并联网或调用外部八字工具确认日柱、日主和喜用神。
 - 联网或工具不可用时，不得凭空推断，只能请求用户提供喜用神或给非八字结构方向。
+- 回归样例：`1990-05-06 16:00 男，公历` 的日柱应核验为 `辛未`，日主 `辛金`；如得出 `癸水` 必须重查。
 
 ## v2.0 推荐号码规则
 
@@ -86,6 +90,7 @@
 - 不把 `raw/` 作为主回答高权重内容。
 - 不把 `95/59` 写入固定真表。
 - 不用八字改普通算号判断。
+- 不手算日柱当作最终依据。
 - 不承诺号码库存。
 - 不因库存未知而拒绝给候选号码。
 - 不自动购买号码。

@@ -20,6 +20,11 @@
     "use_existing_file": true
   },
   {
+    "target": "knowledge/13-八字日柱核验与喜用神前置门.md",
+    "operation_id": "readBaziDayPillarGate",
+    "use_existing_file": true
+  },
+  {
     "target": "knowledge/11-质量门与风险改写表.md",
     "operation_id": "readQualityGate",
     "use_existing_file": true

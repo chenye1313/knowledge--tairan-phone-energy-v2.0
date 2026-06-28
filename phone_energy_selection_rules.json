@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "scope": "Selection-design rules for phone number candidates. This file does not define fixed pair fields.",
   "source_level": "D supplemental source plus v0.4 governance rules",
   "modes": {
@@ -19,6 +19,42 @@
       "description": "Design candidate phone-number structures for a user goal. If bazi_yongshen is missing, resolve it through user input, an external bazi tool, or public web reference before selecting tail digits."
     }
   },
+  "day_pillar_verification": {
+    "applies_to": "selection_design_only_before_bazi_yongshen",
+    "required_before_yongshen": true,
+    "required_fields": ["day_pillar", "day_master", "day_pillar_status", "day_pillar_source_note"],
+    "allowed_methods": [
+      "approved_external_bazi_tool",
+      "public_almanac_or_calendar_reference",
+      "verified_yuanhai_or_mingli_chart",
+      "user_provided_verified_chart"
+    ],
+    "status_values": [
+      "verified_by_tool",
+      "verified_by_public_almanac",
+      "user_provided_verified",
+      "missing_or_unverified",
+      "conflict_needs_recheck"
+    ],
+    "rules": [
+      "Always verify day_pillar and day_master before resolving bazi_yongshen.",
+      "Do not use model mental arithmetic as final evidence for day pillar.",
+      "If lunar date is provided, convert lunar to solar through a public almanac or external tool before deriving pillars.",
+      "If day_pillar sources conflict, set day_pillar_status=conflict_needs_recheck and stop yongshen-based tail design.",
+      "If day_pillar is missing or unverified, set bazi_yongshen_status=unavailable and provide only non-bazi structural candidates.",
+      "The known regression case 1990-05-06 16:00 male solar must resolve to day_pillar=辛未 and day_master=辛金 before any yongshen reasoning."
+    ],
+    "regression_cases": [
+      {
+        "birth_datetime": "1990-05-06 16:00",
+        "calendar_type": "solar",
+        "gender": "male",
+        "expected_day_pillar": "辛未",
+        "expected_day_master": "辛金",
+        "blocked_wrong_results": ["癸巳", "癸水"]
+      }
+    ]
+  },
   "bazi_yongshen_resolution": {
     "applies_to": "selection_design_only",
     "online_required_if_missing": true,
@@ -27,6 +63,7 @@
     "status_values": ["user_provided", "tool_calculated", "public_web_reference", "missing", "unavailable"],
     "rules": [
       "Use user-provided bazi_yongshen directly and mark status as user_provided.",
+      "Before using any bazi_yongshen result, confirm day_pillar and day_master through day_pillar_verification.",
       "If bazi_yongshen is missing and search_allowed is true, use an external bazi tool or public web reference to resolve yongshen before tail digit design.",
       "If bazi_yongshen is missing and online/tool access is unavailable, do not infer yongshen; request user-provided yongshen or provide only non-bazi structural guidance.",
       "Bazi yongshen may guide tail digits only in selection design; it must not alter fixed phone pair maps or ordinary number observation.",
@@ -171,6 +208,9 @@
       "birth_datetime",
       "birth_place",
       "calendar_type",
+      "day_pillar",
+      "day_master",
+      "day_pillar_status",
       "bazi_yongshen",
       "bazi_yongshen_status",
       "gender",
@@ -186,6 +226,10 @@
     ],
     "outputs": [
       "bazi_yongshen_status",
+      "day_pillar_status",
+      "day_pillar",
+      "day_master",
+      "day_pillar_source_note",
       "bazi_source_note",
       "tail_digit_logic",
       "recommended_tail4_or_tail5",

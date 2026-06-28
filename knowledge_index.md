@@ -8,6 +8,7 @@ Use this guide to choose the right file before reading a specific document.
 - `knowledge/05-排盘计算与七步判断流程.md` -> 排盘、怎么算、后八位、尾二、尾三、尾四、结构观察
 - `knowledge/07-选号设计全规则.md` -> 选号、换号、推荐号码、推荐几个号码、直接给号码、尾四、尾五、喜用神、八字、职业组合
 - `knowledge/10-Agent函数接口与RAG路由.md` -> 函数、RAG、路由、工具、接口、联网、JSON、candidate_tiers、availability_status
+- `knowledge/13-八字日柱核验与喜用神前置门.md` -> 日柱、日主、四柱、万年历、农历转公历、喜用神核验、八字排盘、辛未、辛金、1990年5月6日
 - `knowledge/11-质量门与风险改写表.md` -> 一定、必然、铁口、离婚、破财、疾病、血光、风险、边界
 - `knowledge/12-泰然老师话语体系与表达DNA.md` -> 语气、表达DNA、口吻、怎么说、泰然老师怎么讲
 - `source-index.md` -> 出处、依据、来源、核验、MECE、有没有遗漏
@@ -28,6 +29,7 @@ Use this guide to choose the right file before reading a specific document.
 - `readCalculationFlow` -> `knowledge/05-排盘计算与七步判断流程.md`
 - `readSelectionDesign` -> `knowledge/07-选号设计全规则.md`
 - `readRoutingAndInterfaces` -> `knowledge/10-Agent函数接口与RAG路由.md`
+- `readBaziDayPillarGate` -> `knowledge/13-八字日柱核验与喜用神前置门.md`
 - `readQualityGate` -> `knowledge/11-质量门与风险改写表.md`
 - `readTairanVoice` -> `knowledge/12-泰然老师话语体系与表达DNA.md`
 - `readSourceIndex` -> `source-index.md`

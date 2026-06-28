@@ -9,8 +9,8 @@
 | 查两位数组合 | `03-八星磁场完整规则.md` | `phone_energy_fixed_rules.json` |
 | 分析一个手机号 | `05-排盘计算与七步判断流程.md`、`06-三数成象与动态组合.md` | `phone_energy_pai_pan.py` |
 | 做完整匹配报告 | `05`、`06`、`08`、`09` | `phone_energy_pai_pan.py` |
-| 选号设计 | `07-选号设计全规则.md`、`08`、`09` | `phone_energy_selection_rules.json` |
-| 选号但无喜用神 | `07`、`10`、`11` | 外部八字工具/联网检索 |
+| 选号设计 | `07-选号设计全规则.md`、`08`、`09`、`13-八字日柱核验与喜用神前置门.md` | `phone_energy_selection_rules.json` |
+| 选号但无喜用神/日柱 | `07`、`10`、`11`、`13` | 外部八字工具/联网万年历核验 |
 | 用户直接要推荐号码 | `07`、`10`、`11` | 必须输出分档候选，不得只给筛号标准 |
 | 要求泰然老师话语/表达 DNA | `12-泰然老师话语体系与表达DNA.md`、`11-质量门与风险改写表.md` | 无 |
 | 强断言/敏感问题 | `11-质量门与风险改写表.md` | 无 |
@@ -72,6 +72,9 @@ design_phone_number_candidates
   "birth_datetime": "1990-01-01 08:30",
   "birth_place": "杭州",
   "calendar_type": "solar",
+  "day_pillar": "辛未",
+  "day_master": "辛金",
+  "day_pillar_status": "verified_by_public_almanac",
   "bazi_yongshen": "fire",
   "bazi_yongshen_status": "user_provided",
   "gender": "female",
@@ -92,6 +95,10 @@ design_phone_number_candidates
 ```json
 {
   "bazi_yongshen_status": "user_provided",
+  "day_pillar_status": "verified_by_public_almanac",
+  "day_pillar": "辛未",
+  "day_master": "辛金",
+  "day_pillar_source_note": "公开万年历/外部排盘工具确认。",
   "bazi_source_note": "用户直接提供喜用神为火。",
   "tail_digit_logic": "喜用神为火，尾数优先 9；销售目标优先祸害被天医承接。",
   "recommended_tail4_or_tail5": ["7139", "89139"],
@@ -121,7 +128,7 @@ v2.0 输出硬规则：
 - `full_number_examples` 可以是示例，不代表真实在售。
 - 不知道库存时不能拒绝推荐，只能把 `availability_status` 写成 `not_checked` 或 `needs_human_verification`。
 
-## 八字喜用神解析契约
+## 八字日柱与喜用神解析契约
 
 触发：
 
@@ -140,10 +147,17 @@ v2.0 输出硬规则：
 }
 ```
 
+前置规则：
+
+- 喜用神解析前必须先确认 `day_pillar` 和 `day_master`。
+- 日柱必须来自万年历、外部八字工具、已验证命理排盘源或用户提供的可信排盘截图/结果。
+- 模型手算日柱不能作为最终依据。
+- 日柱未核验时，不得输出喜用神尾数；只能给非八字结构版候选。
+
 解析规则：
 
-- 用户已提供 `bazi_yongshen`：标记 `user_provided`，直接用于尾数设计。
-- 未提供但允许联网：调用外部八字工具或检索公开排盘/万年历/喜用神线索，标记 `tool_calculated` 或 `public_web_reference`。
+- 用户已提供 `bazi_yongshen`：标记 `user_provided`，但如果用户同时要求你核验八字，仍要先核验 `day_pillar/day_master`。
+- 未提供但允许联网：先调用外部八字工具或检索公开万年历/排盘源确认日柱，再取得喜用神线索，标记 `tool_calculated` 或 `public_web_reference`。
 - 未提供且不能联网：标记 `missing` 或 `unavailable`，不得凭空给喜用神。
 - 八字喜用神只用于选号尾数和结构偏好，不进入普通算号判断。
 
@@ -156,6 +170,24 @@ v2.0 输出硬规则：
 | `public_web_reference` | 公开网页/排盘线索给出结果 |
 | `missing` | 信息不足，无法解析 |
 | `unavailable` | 联网或工具不可用 |
+
+日柱状态值：
+
+| 值 | 含义 |
+|---|---|
+| `verified_by_tool` | 外部八字工具已确认 |
+| `verified_by_public_almanac` | 公开万年历/排盘网页已确认 |
+| `user_provided_verified` | 用户提供可信排盘结果 |
+| `missing_or_unverified` | 日柱缺失或未核验 |
+| `conflict_needs_recheck` | 多源结果冲突，需要重新核验 |
+
+日柱回归样例：
+
+```text
+1990-05-06 16:00，男，公历：
+日柱应核验为辛未，日主为辛金。
+如果得出癸水日主，应停止选号设计并重新查万年历。
+```
 
 ## availability_status
 
@@ -180,7 +212,7 @@ v2.0 输出硬规则：
 
 可联网：
 
-- 查公开八字排盘、万年历、喜用神线索。
+- 查农历/公历换算、节气边界、公开八字排盘、万年历、日柱/日主和喜用神线索。
 - 查公开号段。
 - 查归属地。
 - 查运营商公开资料。
@@ -192,4 +224,5 @@ v2.0 输出硬规则：
 - 自动购买号码。
 - 冒充用户下单。
 - 承诺库存真实存在。
-- 把联网结果当命盘依据。
+- 搜索“某日主怎么发财”“某八字适不适合投资/婚姻”等命理解读来替代知识库。
+- 把未经核验的联网片段当命盘依据。
