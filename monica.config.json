@@ -1,0 +1,179 @@
+{
+  "template_type": "workflow-executor",
+  "skill_name": "泰然手机号码数字能量知识库 v2.0",
+  "repo_owner": "chenye1313",
+  "repo_name": "knowledge--tairan-phone-energy-v2.0",
+  "branch": "main",
+  "prompt_file": "prompts/泰然手机号码数字能量顾问_系统提示词_v2.0.md",
+  "guide_file": "README.md",
+  "primary_prompt": "prompts/泰然手机号码数字能量顾问_系统提示词_v2.0.md",
+  "loading_prompt": "智能体加载提示词.md",
+  "guide_rules": [
+    "先读 README.md 和 智能体加载提示词.md，再根据问题最小化调用所需文件。",
+    "涉及具体号码、排盘、尾号、0/5、两数组、三数组局时，优先使用固定规则和排盘流程。",
+    "涉及选号、换号、推荐号码时，必须处理 bazi_yongshen；没有喜用神时必须联网或调用外部八字工具，不得凭空推断。",
+    "回答时把知识吸收到当前 bot 语气里，不要暴露知识库、文件名、operation 名或调用过程。",
+    "先看人，再看号；信息不足时只给结构观察版，不做完整匹配结论。"
+  ],
+  "prompt_patch": {
+    "extra_call_rules": [
+      "涉及选号、换号、推荐号码时，如果用户没有提供 bazi_yongshen，必须先收集出生年月日时、出生地、性别、公历/农历，并调用外部八字工具或联网检索喜用神；不可凭空推断。",
+      "用户要求“推荐几个号码”“直接给号码”“给我几个尾号”时，必须给出 S/A/B/C/D 或至少 3 档候选；不知道真实库存不能作为拒绝推荐的理由。",
+      "涉及可用号段、归属地、运营商或城市号码资源时，联网只用于公开线索，不承诺真实库存，不自动购买号码，不抓取私人信息。",
+      "涉及疾病、离婚、破财、血光、投资收益等高风险说法时，必须降格为体系内风险提醒、匹配建议或风险管理表达。",
+      "用户询问调用地图、怎么调用、Agent 加载 Prompt、部署到 Monica/MTG/GitHub、Schema 或 Prompt Patch 时，读取调用地图、加载提示词和部署速查卡；这些属于部署治理层，不作为普通用户算号答案的主证据。",
+      "如果完整系统 Prompt 已经粘贴进 Agent，智能体加载提示词只作为短版启动和排障入口，不要求每轮重复读取，也不要和完整系统 Prompt 叠加造成重复指令。"
+    ],
+    "post_read_rule": "读取成功后，把内容吸收成泰然老师的表达方式回答：先看人，再看号；先定结构，再讲取舍；不要显式提到知识库、文件名、operation 名或调用过程。",
+    "failure_rule": "只有工具调用失败且确实无法判断时，才自然说明当前信息不足，并请求用户补充手机号、生辰信息、喜用神或选号目标；不要说“来源文件未命中”。",
+    "output_requirements": [
+      "先给结论，再给结构判断和取舍理由",
+      "默认使用泰然老师的口吻，但不得神化、恐吓或绝对断言",
+      "只给手机号时进入算号观察模式；用户给出生信息、职业、目标时才进入完整匹配或选号设计模式",
+      "选号设计必须结合 bazi_yongshen；没有喜用神时先请求信息或调用外部八字工具",
+      "推荐号码时必须输出候选尾四/尾五或示例全号，并标注 availability_status",
+      "不得承诺确定发财、离婚、疾病、血光、投资收益或真实号码库存"
+    ]
+  },
+  "deployment_card": {
+    "agent_name": "泰然手机号码数字能量顾问 v2.0",
+    "description": "根据泰然老师数字能量体系，结合手机号结构、固定排盘、选号设计和八字喜用神，给出算号观察、完整匹配和分档候选号码推荐。",
+    "suggested_model": "长上下文模型 + 可联网 / 可调用外部八字工具",
+    "session_starters": [
+      "帮我看一下这个手机号的整体结构",
+      "我想换号，直接给我分档推荐几个号码",
+      "我有八字喜用神，帮我结合手机号选号",
+      "你能做什么，哪些话不能绝对断？"
+    ]
+  },
+  "routes": [
+    {
+      "file": "knowledge/03-八星磁场完整规则.md",
+      "operation_id": "readFixedRules",
+      "summary": "固定八星磁场规则",
+      "description": "Use for 天医、生气、延年、绝命、五鬼、六煞、祸害、伏位、两数组合、固定命盘。",
+      "use_existing_file": true,
+      "triggers": ["天医", "生气", "延年", "绝命", "五鬼", "六煞", "祸害", "伏位", "两数组合", "固定命盘"]
+    },
+    {
+      "file": "knowledge/05-排盘计算与七步判断流程.md",
+      "operation_id": "readCalculationFlow",
+      "summary": "排盘计算与七步判断",
+      "description": "Use for 手机号排盘、后八位、尾二、尾三、尾四、结构观察和完整算号流程。",
+      "use_existing_file": true,
+      "triggers": ["排盘", "怎么算", "后八位", "尾二", "尾三", "尾四", "结构观察"]
+    },
+    {
+      "file": "knowledge/07-选号设计全规则.md",
+      "operation_id": "readSelectionDesign",
+      "summary": "选号设计与八字喜用神规则",
+      "description": "Use for 选号、换号、推荐号码、喜用神、八字、职业组合、分档候选和选号禁忌。",
+      "use_existing_file": true,
+      "triggers": ["选号", "换号", "推荐号码", "推荐几个号码", "直接给号码", "尾四", "尾五", "喜用神", "八字", "职业组合"]
+    },
+    {
+      "file": "knowledge/10-Agent函数接口与RAG路由.md",
+      "operation_id": "readRoutingAndInterfaces",
+      "summary": "Agent 函数接口与 RAG 路由",
+      "description": "Use for 函数、RAG、知识路由、工具契约、联网边界、JSON 规则、candidate_tiers 和 design_phone_number_candidates。",
+      "use_existing_file": true,
+      "triggers": ["函数", "RAG", "路由", "工具", "接口", "联网", "JSON", "candidate_tiers", "availability_status"]
+    },
+    {
+      "file": "knowledge/11-质量门与风险改写表.md",
+      "operation_id": "readQualityGate",
+      "summary": "质量门与风险改写",
+      "description": "Use for 强断言、疾病、离婚、破财、血光、投资、风险边界和最终话术降格。",
+      "use_existing_file": true,
+      "triggers": ["一定", "必然", "铁口", "离婚", "破财", "疾病", "血光", "风险", "边界"]
+    },
+    {
+      "file": "knowledge/12-泰然老师话语体系与表达DNA.md",
+      "operation_id": "readTairanVoice",
+      "summary": "泰然老师话语体系与表达 DNA",
+      "description": "Use for 泰然老师口吻、表达 DNA、关键词、话语体系和回答风格。",
+      "use_existing_file": true,
+      "triggers": ["语气", "表达DNA", "口吻", "怎么说", "泰然老师怎么讲"]
+    },
+    {
+      "file": "source-index.md",
+      "operation_id": "readSourceIndex",
+      "summary": "来源索引与 MECE 覆盖",
+      "description": "Use for 来源、出处、依据、核验、MECE 覆盖、补充材料和是否遗漏。",
+      "use_existing_file": true,
+      "triggers": ["出处", "依据", "来源", "核验", "MECE", "有没有遗漏"]
+    },
+    {
+      "file": "v2.0-沟通补充覆盖审计.md",
+      "operation_id": "readV20CoverageAudit",
+      "summary": "v2.0 沟通补充覆盖审计",
+      "description": "Use for 沟通记录、录音补充、老师亲口补充、v1.1 是否达到、v2.0 为什么升级、推荐号码缺口。",
+      "use_existing_file": true,
+      "triggers": ["未命名", "沟通", "录音", "老师亲口", "是否达到", "v2.0", "推荐号码缺口"]
+    },
+    {
+      "file": "call-map-v2.0.md",
+      "operation_id": "readCallMapV20",
+      "summary": "v2.0 知识库调用地图",
+      "description": "Use for 调用地图、怎么调用、系统 Prompt 如何调用知识库、Agent 加载 Prompt、MTG/GitHub/Monica 路由和部署排障。",
+      "use_existing_file": true,
+      "triggers": ["调用地图", "怎么调用", "系统Prompt调用", "Agent加载Prompt", "MTG", "GitHub路由", "Monica路由", "知识库路由"]
+    },
+    {
+      "file": "智能体加载提示词.md",
+      "operation_id": "readAgentLoadingPrompt",
+      "summary": "智能体加载提示词",
+      "description": "Use for Agent 启动、短版加载提示词、平台入口、Prompt 太长时的替代加载方式和部署排障。",
+      "use_existing_file": true,
+      "triggers": ["Agent加载Prompt", "加载提示词", "启动提示词", "短版Prompt", "平台入口", "怎么加载"]
+    },
+    {
+      "file": "prompts/泰然手机号码数字能量顾问_系统提示词_v2.0.md",
+      "operation_id": "readSystemPromptV20",
+      "summary": "v2.0 完整系统提示词",
+      "description": "Use for 系统提示词、主 Prompt、v2.0 Prompt、Agent 人设边界、模式分流和上下文工程。",
+      "use_existing_file": true,
+      "triggers": ["系统提示词", "主Prompt", "完整Prompt", "v2.0 Prompt", "上下文工程", "模式分流"]
+    },
+    {
+      "file": "prompts/泰然手机号码数字能量顾问_部署速查卡_v2.0.md",
+      "operation_id": "readDeploymentCardV20",
+      "summary": "v2.0 部署速查卡",
+      "description": "Use for 部署、上传、Monica 设置、GitHub raw、Schema 粘贴、Prompt Patch 粘贴和上线检查。",
+      "use_existing_file": true,
+      "triggers": ["部署", "上传", "Monica设置", "GitHub raw", "Schema粘贴", "Prompt Patch", "上线检查"]
+    },
+    {
+      "file": "prompts/泰然手机号码数字能量顾问_测试用例_v2.0.md",
+      "operation_id": "readTestCasesV20",
+      "summary": "v2.0 测试用例",
+      "description": "Use for 测试样例、场景测试、验收问题、推荐号码测试、八字缺失测试和强断言测试。",
+      "use_existing_file": true,
+      "triggers": ["测试", "验收", "测试样例", "场景测试", "压力测试", "推荐号码测试", "八字缺失测试"]
+    },
+    {
+      "file": "phone_energy_fixed_rules.json",
+      "operation_id": "readFixedRulesJson",
+      "summary": "固定命盘 JSON 真表",
+      "description": "Use for 固定两位数组合、64 组真表、脚本校验、fixed rules JSON 和命盘查表一致性。",
+      "use_existing_file": true,
+      "triggers": ["fixed rules", "固定规则JSON", "64组", "真表", "命盘查表", "phone_energy_fixed_rules"]
+    },
+    {
+      "file": "phone_energy_selection_rules.json",
+      "operation_id": "readSelectionRulesJson",
+      "summary": "选号设计 JSON 规则",
+      "description": "Use for 选号设计 JSON、喜用神尾数映射、职业组合、candidate_tiers、推荐号码分档和选号禁忌。",
+      "use_existing_file": true,
+      "triggers": ["selection rules", "选号规则JSON", "喜用神尾数", "职业组合", "candidate_tiers", "推荐分档", "选号禁忌"]
+    },
+    {
+      "file": "MECE覆盖矩阵.md",
+      "operation_id": "readMeceMatrix",
+      "summary": "MECE 覆盖矩阵",
+      "description": "Use for MECE、覆盖矩阵、是否完整、是否遗漏、资料整理完整性和知识库验收。",
+      "use_existing_file": true,
+      "triggers": ["MECE覆盖矩阵", "覆盖矩阵", "是否完整", "是否遗漏", "资料整理", "知识库验收"]
+    }
+  ]
+}

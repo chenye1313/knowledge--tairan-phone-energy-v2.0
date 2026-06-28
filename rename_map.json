@@ -1,0 +1,82 @@
+[
+  {
+    "target": "knowledge/03-八星磁场完整规则.md",
+    "operation_id": "readFixedRules",
+    "use_existing_file": true
+  },
+  {
+    "target": "knowledge/05-排盘计算与七步判断流程.md",
+    "operation_id": "readCalculationFlow",
+    "use_existing_file": true
+  },
+  {
+    "target": "knowledge/07-选号设计全规则.md",
+    "operation_id": "readSelectionDesign",
+    "use_existing_file": true
+  },
+  {
+    "target": "knowledge/10-Agent函数接口与RAG路由.md",
+    "operation_id": "readRoutingAndInterfaces",
+    "use_existing_file": true
+  },
+  {
+    "target": "knowledge/11-质量门与风险改写表.md",
+    "operation_id": "readQualityGate",
+    "use_existing_file": true
+  },
+  {
+    "target": "knowledge/12-泰然老师话语体系与表达DNA.md",
+    "operation_id": "readTairanVoice",
+    "use_existing_file": true
+  },
+  {
+    "target": "source-index.md",
+    "operation_id": "readSourceIndex",
+    "use_existing_file": true
+  },
+  {
+    "target": "v2.0-沟通补充覆盖审计.md",
+    "operation_id": "readV20CoverageAudit",
+    "use_existing_file": true
+  },
+  {
+    "target": "call-map-v2.0.md",
+    "operation_id": "readCallMapV20",
+    "use_existing_file": true
+  },
+  {
+    "target": "智能体加载提示词.md",
+    "operation_id": "readAgentLoadingPrompt",
+    "use_existing_file": true
+  },
+  {
+    "target": "prompts/泰然手机号码数字能量顾问_系统提示词_v2.0.md",
+    "operation_id": "readSystemPromptV20",
+    "use_existing_file": true
+  },
+  {
+    "target": "prompts/泰然手机号码数字能量顾问_部署速查卡_v2.0.md",
+    "operation_id": "readDeploymentCardV20",
+    "use_existing_file": true
+  },
+  {
+    "target": "prompts/泰然手机号码数字能量顾问_测试用例_v2.0.md",
+    "operation_id": "readTestCasesV20",
+    "use_existing_file": true
+  },
+  {
+    "target": "phone_energy_fixed_rules.json",
+    "operation_id": "readFixedRulesJson",
+    "use_existing_file": true
+  },
+  {
+    "target": "phone_energy_selection_rules.json",
+    "operation_id": "readSelectionRulesJson",
+    "use_existing_file": true
+  },
+  {
+    "target": "MECE覆盖矩阵.md",
+    "operation_id": "readMeceMatrix",
+    "use_existing_file": true
+  }
+]
